@@ -15,7 +15,7 @@ Chronolox Relayer OS supports **Cloudflare Tunnel (cloudflared)** as the recomme
 
 After attaching the ISO to your VPS and booting, you'll see the Chronolox Relayer OS welcome screen:
 
-![Screenshot: Chronolox Relayer OS Boot Screen](screenshots/01-boot-screen.png)
+![Screenshot: Chronolox Relayer OS Boot Screen](screenshots/01-boot-screen.webp)
 
 The first-boot wizard will guide you through the initial setup process.
 
@@ -27,7 +27,7 @@ Before configuring Cloudflare Tunnel, complete these initial wizard steps:
 
 The wizard will detect eligible disks and prompt you to initialize the LUKS2 encrypted vault:
 
-![Screenshot: Disk Selection](screenshots/02-disk-selection.png)
+![Screenshot: Disk Selection](screenshots/02-disk-selection.webp)
 
 **Important:** This will permanently erase all data on the selected disk. Type `YES /dev/vdX` to confirm.
 
@@ -37,13 +37,13 @@ Set a strong passphrase (minimum 10 characters) that will:
 - Encrypt your LUKS2 vault (AES-XTS-512 + Argon2id)
 - Protect the local appliance console menu
 
-![Screenshot: Passphrase Setup](screenshots/03-passphrase-setup.png)
+![Screenshot: Passphrase Setup](screenshots/03-passphrase-setup.webp)
 
 ### 2.3 Network Configuration
 
 The wizard will detect your network settings. Keep the default DHCP configuration unless you need a static IP:
 
-![Screenshot: Network Configuration](screenshots/04-network-config.png)
+![Screenshot: Network Configuration](screenshots/04-network-config.webp)
 
 ### 2.4 Operator Wallet Setup
 
@@ -52,7 +52,7 @@ Choose one of two options:
 **Option 1:** Import an existing Relayer Private Key from Rabby/MetaMask
 **Option 2:** Generate a new Relayer Hot Wallet
 
-![Screenshot: Wallet Setup](screenshots/05-wallet-setup.png)
+![Screenshot: Wallet Setup](screenshots/05-wallet-setup.webp)
 
 If you generate a new wallet, **import the displayed Private Key into Rabby/MetaMask immediately** before typing `SAVED` to confirm.
 
@@ -68,7 +68,7 @@ Step 4/5 — HTTPS Ingress & Reverse Proxy Mode
   [4] Local / VM Test Mode — Self-signed TLS on 443 + direct HTTP on 8081
 ```
 
-![Screenshot: Ingress Mode Selection](screenshots/06-ingress-mode-selection.png)
+![Screenshot: Ingress Mode Selection](screenshots/06-ingress-mode-selection.webp)
 
 **Select option [1] for Cloudflare Tunnel.**
 
@@ -80,7 +80,7 @@ The wizard will prompt for your public HTTPS URL:
 Enter your Public HTTPS URL (e.g. https://relayer.example.com):
 ```
 
-![Screenshot: Public URL Input](screenshots/07-public-url-input.png)
+![Screenshot: Public URL Input](screenshots/07-public-url-input.webp)
 
 **Example:** `https://relayer.yourdomain.com`
 
@@ -98,7 +98,7 @@ Cloudflare Tunnel Authentication:
       cloudflared CLI; the dashboard no longer offers a credentials download)
 ```
 
-![Screenshot: Cloudflare Auth Method](screenshots/08-cloudflare-auth-method.png)
+![Screenshot: Cloudflare Auth Method](screenshots/08-cloudflare-auth-method.webp)
 
 ### Method 1: Zero Trust Dashboard Token (Recommended)
 
@@ -110,7 +110,7 @@ This is the simplest method. Follow these steps:
 2. Navigate to **Networking** → **Tunnels**
 3. Click **Create a tunnel**
 
-![Screenshot: Cloudflare Tunnels Dashboard](screenshots/09-cloudflare-tunnels-dashboard.png)
+![Screenshot: Cloudflare Tunnels Dashboard](screenshots/09-cloudflare-tunnels-dashboard.webp)
 
 #### 5.2 Configure Tunnel Settings
 
@@ -118,13 +118,13 @@ This is the simplest method. Follow these steps:
 2. **Tunnel type:** Select **Cloudflared** (self-hosted)
 3. Click **Next**
 
-![Screenshot: Create Tunnel](screenshots/10-create-tunnel.png)
+![Screenshot: Create Tunnel](screenshots/10-create-tunnel.webp)
 
 #### 5.3 Choose Installation Method
 
 Select **Generic / Linux** as the installation method:
 
-![Screenshot: Installation Method](screenshots/11-installation-method.png)
+![Screenshot: Installation Method](screenshots/11-installation-method.webp)
 
 #### 5.4 Copy the Tunnel Token
 
@@ -136,7 +136,7 @@ cloudflared service install <TOKEN>
 
 **Copy the `<TOKEN>` part only** (it looks like a long Base64 string, typically starting with `eyJ`).
 
-![Screenshot: Copy Tunnel Token](screenshots/12-copy-tunnel.png)
+![Screenshot: Copy Tunnel Token](screenshots/12-copy-tunnel.webp)
 
 #### 5.5 Paste Token in Relayer OS Console
 
@@ -149,7 +149,7 @@ relayer.yourdomain.com -> http://127.0.0.1:8081
 Paste Cloudflare Tunnel Token (input hidden): [paste token here]
 ```
 
-![Screenshot: Paste Token](screenshots/13-paste-token.png)
+![Screenshot: Paste Token](screenshots/13-paste-token.webp)
 
 The token input is hidden for security.
 
@@ -163,7 +163,7 @@ The token input is hidden for security.
 4. **Service URL:** Enter `http://127.0.0.1:8081`
 5. Click **Add route**
 
-![Screenshot: Configure Public Hostname](screenshots/14-configure-hostname.png)
+![Screenshot: Configure Public Hostname](screenshots/14-configure-hostname.webp)
 
 This tells Cloudflare to route traffic for `relayer.yourdomain.com` to the Relayer's HTTP port 8081 on the appliance.
 
@@ -175,7 +175,7 @@ Press Enter after pasting the token. The wizard will confirm:
 ✓ Cloudflare Tunnel persisted in LUKS2 vault (UFW will block all inbound ports).
 ```
 
-![Screenshot: Cloudflare Setup Complete](screenshots/15-cloudflare-complete.png)
+![Screenshot: Cloudflare Setup Complete](screenshots/15-cloudflare-complete.webp)
 
 ### Method 2: CLI-created Tunnel Credentials JSON
 
@@ -194,7 +194,7 @@ Lost the credentials file for an existing tunnel? Recover it with the tunnel tok
 cloudflared tunnel token <tunnel-name-or-uuid> --cred-file out.json
 ```
 
-![Screenshot: Create Tunnel via CLI](screenshots/16-create-tunnel-cli.png)
+![Screenshot: Create Tunnel via CLI](screenshots/16-create-tunnel-cli.webp)
 
 #### 5.2 Paste Credentials in Relayer OS Console
 
@@ -206,7 +206,7 @@ Paste your Tunnel credentials JSON (finish with an empty line):
 [paste empty line to finish]
 ```
 
-![Screenshot: Enter Credentials JSON](screenshots/17-enter-credentials.png)
+![Screenshot: Enter Credentials JSON](screenshots/17-enter-credentials.webp)
 
 ## Step 6: Complete Remaining Wizard Steps
 
@@ -223,13 +223,13 @@ Enter Telegram Chat ID (or press Enter to skip):
 Enter Alchemy API Key (comma-separated, or press Enter to skip):
 ```
 
-![Screenshot: Telegram Alerts](screenshots/18-telegram-alerts.png)
+![Screenshot: Telegram Alerts](screenshots/18-telegram-alerts.webp)
 
 ### 6.2 No SSH on the Appliance
 
 The wizard finishes with a notice instead of an SSH policy step: `openssh-server` and `sudo` are **not in the image** — the appliance has no network login path at all. Management happens exclusively through the provider's VGA/serial console and the dashboard's Emergency Root Shell (gated by a fresh passphrase + typed confirmation).
 
-![Screenshot: Remote Access Notice](screenshots/20-remote-access-notice.png)
+![Screenshot: Remote Access Notice](screenshots/20-remote-access-notice.webp)
 
 ## Step 7: Configuration Complete
 
@@ -242,7 +242,7 @@ The wizard will display a success message:
 ✓ UFW firewall enabled (all inbound ports blocked)
 ```
 
-![Screenshot: Setup Complete](screenshots/21-setup-complete.png)
+![Screenshot: Setup Complete](screenshots/21-setup-complete.webp)
 
 ## Step 8: Verify Cloudflare Tunnel Status
 
@@ -250,7 +250,7 @@ The wizard will display a success message:
 
 Navigate to Cloudflare Zero Trust → **Networking** → **Tunnels** and verify your tunnel shows as **Healthy**:
 
-![Screenshot: Tunnel Healthy](screenshots/22-tunnel-healthy.png)
+![Screenshot: Tunnel Healthy](screenshots/22-tunnel-healthy.webp)
 
 ### 8.2 Access Relayer Dashboard
 
@@ -262,7 +262,7 @@ https://relayer.yourdomain.com
 
 You should see the Chronolox Relayer dashboard:
 
-![Screenshot: Relayer Dashboard](screenshots/23-relayer-dashboard.png)
+![Screenshot: Relayer Dashboard](screenshots/23-relayer-dashboard.webp)
 
 ### 8.3 Verify No Inbound Ports Open
 
@@ -282,7 +282,7 @@ To                         Action      From
 
 No inbound ports should be listed — all traffic enters via the outbound Cloudflare Tunnel.
 
-![Screenshot: UFW Status](screenshots/24-ufw-status.png)
+![Screenshot: UFW Status](screenshots/24-ufw-status.webp)
 
 ## Security Benefits of Cloudflare Tunnel Mode
 
@@ -344,7 +344,7 @@ If you need to change Cloudflare Tunnel settings after initial setup:
 3. Select option **4: Reconfigure Ingress**
 4. Follow the wizard prompts to update Cloudflare Tunnel settings
 
-![Screenshot: Reconfigure Ingress](screenshots/25-reconfigure-ingress.png)
+![Screenshot: Reconfigure Ingress](screenshots/25-reconfigure-ingress.webp)
 
 ## Switching Ingress Modes
 

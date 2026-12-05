@@ -95,30 +95,30 @@ info:
     \ `/api/docs*`, `/api/explorer*`, `/api/openapi*.yaml`)\n  and `webAuthMiddleware`-protected\
     \ `/api/database/*` routes do not pass through\n  this baseline limiter.\n- **Shared\
     \ rate-limited endpoints** (`/api/voucher/redeem`, `/api/voucher/check`,\n  `/api/notary/timestamp`,\
-    \ `/api/wallet/{wallet}/pubkey`, `/api/reprocess/gateway`,\n  `/api/gateway/reprocess`,\
-    \ `/api/vouchers/discover`, `/api/update/binary`, and\n  `/api/abuse/report`):\
-    \ **50 requests/hour per client IP**.\n- **Secret access** (`/api/secrets/access`):\
-    \ **50 requests/hour** on the paid/gas\n  path and **1,000 requests/hour** on\
-    \ the cached/already-viewed path, keyed per\n  `secretId` and per client IP. The\
-    \ per-`secretId` bucket always enforces; the\n  per-IP buckets ship in observe-only\
-    \ mode (see below) and are skipped entirely\n  when the client IP resolves to\
-    \ a local reverse proxy.\n- **Voucher secret writes** (`/api/voucher/secret/create`,\
-    \ `/update`, `/cancel`):\n  **100 requests/hour per `userWallet`** and **300 requests/hour\
-    \ per client IP**;\n  **128 KiB** (`131,072` bytes) request body cap (`413`).\n\
-    - **Journal writes** (`/api/journal/entry`): **50 requests/hour per `secret_id`**\
-    \ and\n  **120 requests/hour per client IP**; **128 KiB** (`131,072` bytes) request\
-    \ body cap (`413`).\n- **Global request body cap**: **4 MiB** across API routes.\n\
-    \nExceeding a rate limit returns HTTP `429` (`code: RATE_LIMITED`) with a `Retry-After`\n\
-    response header (integer seconds remaining in the current window, minimum `1`).\
-    \ Clients should honor\n`Retry-After` or back off exponentially when retrying\
-    \ `429` responses.\n\nThe public baseline limiter ships in **observe-only mode**:\
-    \ over-threshold requests are\ncounted and logged but still served, so the operator\
-    \ can size the ceiling from real\ntraffic before enforcing. Set `relayer.baseline_limiter_mode`\
-    \ (env\n`RELAYER_BASELINE_LIMITER_MODE`) to `enforce` to activate `429` responses\
-    \ on that\nbucket; the current mode and would-block counters are exported by `GET\
-    \ /api/metrics`\n(`relayer_limiter_mode`, `relayer_limiter_would_block_total`).\
-    \ Any value other than\n`enforce` behaves as `log`. The admin API baseline limiter\
-    \ follows the same pattern\nvia `relayer.admin_general_limiter_mode` (`RELAYER_ADMIN_GENERAL_LIMITER_MODE`),\
+    \ `/api/wallet/{wallet}/pubkey`, `/api/reprocess/gateway`,\n  `/api/vouchers/discover`,\
+    \ `/api/update/binary`, and `/api/abuse/report`):\n  **50 requests/hour per client\
+    \ IP**.\n- **Secret access** (`/api/secrets/access`): **50 requests/hour** on\
+    \ the paid/gas\n  path and **1,000 requests/hour** on the cached/already-viewed\
+    \ path, keyed per\n  `secretId` and per client IP. The per-`secretId` bucket always\
+    \ enforces; the\n  per-IP buckets ship in observe-only mode (see below) and are\
+    \ skipped entirely\n  when the client IP resolves to a local reverse proxy.\n\
+    - **Voucher secret writes** (`/api/voucher/secret/create`, `/update`, `/cancel`):\n\
+    \  **100 requests/hour per `userWallet`** and **300 requests/hour per client IP**;\n\
+    \  **128 KiB** (`131,072` bytes) request body cap (`413`).\n- **Journal writes**\
+    \ (`/api/journal/entry`): **50 requests/hour per `secret_id`** and\n  **120 requests/hour\
+    \ per client IP**; **128 KiB** (`131,072` bytes) request body cap (`413`).\n-\
+    \ **Global request body cap**: **4 MiB** across API routes.\n\nExceeding a rate\
+    \ limit returns HTTP `429` (`code: RATE_LIMITED`) with a `Retry-After`\nresponse\
+    \ header (integer seconds remaining in the current window, minimum `1`). Clients\
+    \ should honor\n`Retry-After` or back off exponentially when retrying `429` responses.\n\
+    \nThe public baseline limiter ships in **observe-only mode**: over-threshold requests\
+    \ are\ncounted and logged but still served, so the operator can size the ceiling\
+    \ from real\ntraffic before enforcing. Set `relayer.baseline_limiter_mode` (env\n\
+    `RELAYER_BASELINE_LIMITER_MODE`) to `enforce` to activate `429` responses on that\n\
+    bucket; the current mode and would-block counters are exported by `GET /api/metrics`\n\
+    (`relayer_limiter_mode`, `relayer_limiter_would_block_total`). Any value other\
+    \ than\n`enforce` behaves as `log`. The admin API baseline limiter follows the\
+    \ same pattern\nvia `relayer.admin_general_limiter_mode` (`RELAYER_ADMIN_GENERAL_LIMITER_MODE`),\
     \ as\ndoes the secret-access per-IP bucket via `relayer.access_secret_ip_bucket_mode`\n\
     (`RELAYER_ACCESS_SECRET_IP_BUCKET_MODE`); the per-`secretId` access bucket is\n\
     unaffected by the mode and always enforces.\n"

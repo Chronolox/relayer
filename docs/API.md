@@ -137,8 +137,8 @@ ignored). Currently enforced server limits:
   this baseline limiter.
 - **Shared rate-limited endpoints** (`/api/voucher/redeem`, `/api/voucher/check`,
   `/api/notary/timestamp`, `/api/wallet/{wallet}/pubkey`, `/api/reprocess/gateway`,
-  `/api/gateway/reprocess`, `/api/vouchers/discover`, `/api/update/binary`, and
-  `/api/abuse/report`): **50 requests/hour per client IP**.
+  `/api/vouchers/discover`, `/api/update/binary`, and `/api/abuse/report`):
+  **50 requests/hour per client IP**.
 - **Secret access** (`/api/secrets/access`): **50 requests/hour** on the paid/gas
   path and **1,000 requests/hour** on the cached/already-viewed path, keyed per
   `secretId` and per client IP. The per-`secretId` bucket always enforces; the
